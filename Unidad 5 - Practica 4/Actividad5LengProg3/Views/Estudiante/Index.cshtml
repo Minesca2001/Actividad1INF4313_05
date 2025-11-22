@@ -1,40 +1,35 @@
-﻿@model Actividad3LengProg3.Models.EstudianteViewModel
+﻿@model Actividad4LengProg3.Models.EstudianteViewModel
 @{
-    ViewData["Title"] = "Registro de Estudiante";
+    ViewData["Title"] = "Index";
 }
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
-    <title>@ViewData["Title"]</title>
-
+    <title>Registro de Estudiante</title>
     <style>
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://cdn.pixabay.com/photo/2024/09/05/08/24/mountain-9024209_1280.jpg');
-            background-repeat:no-repeat;
-            background-size:cover;
+            font-family: Segoe UI, Arial, 'sans-serif';
+            background-image: url('https://cdn.pixabay.com/photo/2024/09/05/08/24/mountain-9024209_1280.jpg');
+            background-size: cover;
+            height: 100vh;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
             color: #333;
         }
 
         .form-container {
-            background: #fff;
-            padding: 40px 50px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            width: 400px;
-            animation: fadeIn 0.8s ease-in-out;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            width: auto;
         }
 
         h2 {
+            color: #444;
             text-align: center;
-            color: #0078D7;
-            margin-bottom: 25px;
         }
 
         .input-group {
@@ -42,125 +37,98 @@
         }
 
         label {
-            font-weight: 600;
+            font-weight: bold;
             color: #444;
-            display: block;
-            margin-bottom: 5px;
         }
 
         input, select {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            outline: none;
-            transition: all 0.3s ease;
+            width: 50px;
+            padding: 8px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
         }
-
-            input:focus, select:focus {
-                border-color: #0078D7;
-                box-shadow: 0 0 4px rgba(0, 120, 215, 0.5);
-            }
 
         button {
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(45deg, #0078D7, #00B4DB);
+            padding: 10px;
+            background: linear-gradient(45deg, #00b4db, #0083b0);
             border: none;
-            color: #fff;
+            color: white;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: all 0.3s ease;
         }
 
-            button:hover {
-                transform: scale(1.03);
-                background: linear-gradient(45deg, #00B4DB, #0078D7);
-            }
+        button:hover {
+            transform: scale(1.05);
+        }
 
-        .text-danger {
-            color: #d9534f;
-            font-size: 13px;
+        .mensaje {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
         }
     </style>
 </head>
 <body>
     <div class="form-container">
-        <h2>Registro de Estudiante</h2>
-
+        <h2>Registrar Estudiante</h2>
         <form asp-action="Registrar" method="post">
             <div class="input-group">
                 <label>Nombre</label>
                 <input asp-for="Nombre" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
-
             <div class="input-group">
                 <label>Matrícula</label>
                 <input asp-for="Matricula" />
                 <span asp-validation-for="Matricula" class="text-danger"></span>
             </div>
-
             <div class="input-group">
                 <label>Carrera</label>
                 <input asp-for="Carrera" />
             </div>
-
             <div class="input-group">
                 <label>Recinto</label>
                 <input asp-for="Recinto" />
             </div>
-
             <div class="input-group">
-                <label>Correo Electrónico</label>
+                <label>Correo</label>
                 <input asp-for="Email" type="email" />
             </div>
-
             <div class="input-group">
                 <label>Celular</label>
                 <input asp-for="Celular" />
             </div>
-
             <div class="input-group">
                 <label>Teléfono</label>
                 <input asp-for="Telefono" />
             </div>
-
             <div class="input-group">
                 <label>Dirección</label>
                 <input asp-for="Direccion" />
             </div>
-
             <div class="input-group">
-                <label>Fecha de Nacimiento</label>
+                <label>Fecha de nacimiento</label>
                 <input asp-for="Fecha_de_Nacimiento" type="date" />
             </div>
-
             <div class="input-group">
                 <label>Género</label>
                 <select asp-for="Genero">
-                    <option value="">Seleccione...</option>
                     <option>Masculino</option>
                     <option>Femenino</option>
                 </select>
             </div>
-
             <div class="input-group">
                 <label>Turno</label>
                 <select asp-for="Turno">
-                    <option value="">Seleccione...</option>
                     <option>Matutino</option>
                     <option>Vespertino</option>
                 </select>
             </div>
-
             <div class="input-group">
-                <label>¿Estas Becado?</label>
-                <input asp-for="Beca" type="checkbox" />
+                <label>Porcentaje de Beca (%)</label>
+                <input asp-for="PorcentajeBeca" type="checkbox" />
             </div>
-
             <button type="submit">Registrar</button>
         </form>
     </div>
